@@ -4,7 +4,9 @@ This project combines original glue code with third-party models, packages, brow
 
 ## Code license for this repository
 
-The repository code is distributed under **GPL-3.0-or-later**.
+The original code and docs in this repository are released under **The Unlicense**. That does **not** relicense third-party assets, vendored libraries, downloaded models, or runtime dependencies. Those remain under their own upstream terms.
+
+Third-party assets, vendored libraries, and runtime-downloaded dependencies remain under their own upstream licenses or terms.
 
 ## Included rig assets
 
@@ -31,6 +33,7 @@ These rig assets are not original to this repository and remain subject to their
 - `piper-tts`
 - Upstream: [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)
 - Voice download source used by the setup/runtime helper: [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices)
+- Important note: the Piper TTS runtime is an upstream dependency with its own license terms, which may impose obligations distinct from this repository's Unlicense dedication.
 
 ## Vendored browser libraries
 

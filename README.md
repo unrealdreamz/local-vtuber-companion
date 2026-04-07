@@ -1,4 +1,6 @@
-﻿# Itachi Uchiha Local VTuber
+# Itachi Uchiha Local VTuber
+
+![Itachi Uchiha Local VTuber screenshot](docs/app-screenshot.png)
 
 A fully local Windows VTuber chat app tuned for a **GTX 1060 6GB** class machine. The current release keeps only the active low-latency stack and strips out old experiments.
 
@@ -69,7 +71,7 @@ I did, with OpenAI Codex, while very much figuring it out as I went.
 - Whisper caches
 - Piper voice caches
 - Ollama model storage
-- screenshots and debug captures
+- ad hoc screenshots and debug captures
 - Python bytecode
 
 All runtime state lives under `runtime\` by default and is ignored by git.
@@ -109,6 +111,8 @@ This public release is intentionally narrowed to the current 1060-tuned stack:
 - Piper male voice path only
 - current VRoid sample rigs only
 
+## License
+
+The original code and docs in this repository are released under **The Unlicense**. Third-party assets, vendored libraries, models, and runtime dependencies remain under their own upstream terms. See `THIRD_PARTY_NOTICES.md` for the important caveats.
+
 For third-party licensing and model/source attributions, see `THIRD_PARTY_NOTICES.md`.
-
-
