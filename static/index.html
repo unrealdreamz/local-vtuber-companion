@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Itachi Uchiha Local VTuber</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/styles.css?v=20260407j">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/static/vendor/three/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="panel stage-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Fully Local VTuber</p>
+            <h1 id="appTitle">Itachi Uchiha</h1>
+            <p class="subtitle">Qwen chat, local mic transcription, low-latency local neural voice, and a real downloadable VRM rig.</p>
+          </div>
+          <div class="status-stack">
+            <span class="pill live" id="runtimePill">Booting local stack</span>
+            <span class="pill" id="avatarPill">Loading rig</span>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage-ornaments" aria-hidden="true">
+            <span class="fan-mark"></span>
+            <span class="leaf-mark"></span>
+            <span class="crow crow-a"></span>
+            <span class="crow crow-b"></span>
+            <span class="crow crow-c"></span>
+            <span class="crow crow-d"></span>
+          </div>
+          <canvas id="avatarCanvas"></canvas>
+          <div class="stage-hud">
+            <div class="hud-card">
+              <span>Rig</span>
+              <strong id="rigName">Itachi Uchiha</strong>
+            </div>
+            <div class="hud-card">
+              <span>Voice Activity</span>
+              <strong id="activityLabel">Idle</strong>
+            </div>
+            <div class="hud-card">
+              <span>Mic</span>
+              <strong id="micState">Awaiting permission</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-meta">
+          <div class="meta-card">
+            <span>Brain</span>
+            <strong id="brainModel">qwen3:1.7b</strong>
+          </div>
+          <div class="meta-card">
+            <span>Ears</span>
+            <strong id="earsModel">tiny.en</strong>
+          </div>
+          <div class="meta-card">
+            <span>Voice</span>
+              <strong id="voiceModel">piper:en_US-lessac-high</strong>
+          </div>
+        </div>
+
+        <details class="diagnostics" open>
+          <summary>Diagnostics</summary>
+          <div class="diagnostic-actions">
+            <button id="refreshStatusButton" class="ghost" type="button">Refresh status</button>
+            <button id="refreshLogsButton" class="ghost" type="button">Refresh logs</button>
+            <button id="copyLogsButton" class="ghost" type="button">Copy logs</button>
+          </div>
+          <pre id="diagnosticLog" class="diagnostic-log">Waiting for logs...</pre>
+        </details>
+      </section>
+
+      <section class="panel chat-panel">
+        <div class="toolbar">
+          <div class="toolbar-block">
+            <label for="modelSelect">Model</label>
+            <select id="modelSelect">
+              <option value="qwen3:1.7b">qwen3:1.7b</option>
+              <option value="qwen3:4b">qwen3:4b</option>
+            </select>
+          </div>
+          <div class="toolbar-block">
+            <label for="micSelect">Mic</label>
+            <select id="micSelect">
+              <option value="">Default / auto</option>
+            </select>
+          </div>
+          <div class="toolbar-block">
+            <label for="voiceSelect">Voice</label>
+            <select id="voiceSelect">
+              <option value="piper:en_US-lessac-high">piper:en_US-lessac-high</option>
+            </select>
+          </div>
+          <button id="voiceToggle" class="toggle on" type="button">Voice on</button>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="composer" class="composer">
+          <textarea id="textInput" rows="3" placeholder="Type to Itachi, or hit Talk and use your mic..."></textarea>
+          <div class="composer-actions">
+            <button id="micButton" class="action alt" type="button">Start talk</button>
+            <button id="sendButton" class="action" type="submit">Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-role"></div>
+        <div class="message-body"></div>
+      </article>
+    </template>
+
+    <script type="module" src="/static/app.js?v=20260407j"></script>
+  </body>
+</html>
+

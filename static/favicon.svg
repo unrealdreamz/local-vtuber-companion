@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#10243d"/>
+      <stop offset="100%" stop-color="#1f4f79"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f9735b"/>
+      <stop offset="100%" stop-color="#ffd38b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)"/>
+  <circle cx="32" cy="26" r="15" fill="#ffd6c5"/>
+  <path d="M16 27c1-12 8-20 16-20 10 0 17 8 17 20-3-3-7-5-12-5-3 0-6 1-8 3-3-3-7-4-13 2z" fill="url(#hair)"/>
+  <circle cx="26" cy="27" r="2.4" fill="#244665"/>
+  <circle cx="38" cy="27" r="2.4" fill="#244665"/>
+  <path d="M25 36c2.5 3 11.5 3 14 0" fill="none" stroke="#5a3140" stroke-linecap="round" stroke-width="2.6"/>
+  <path d="M11 56c4-9 11-13 21-13 10 0 17 4 21 13" fill="none" stroke="#e8f2ff" stroke-width="4" stroke-linecap="round"/>
+</svg>
