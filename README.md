@@ -13,6 +13,26 @@ A fully local Windows VTuber chat app tuned for a **GTX 1060 6GB** class machine
 
 The app is optimized for smooth local conversation first. `qwen3:1.7b` is the default because it is the best latency / usefulness tradeoff on a 1060. `qwen3:4b` remains available in the UI when you want a stronger answer and can tolerate more delay.
 
+## Overall description
+
+I just wanted to bring a character to life locally on my GTX 1060.
+
+This whole thing was built with OpenAI Codex. I am not presenting myself as some grand expert here; I mostly wanted to see whether a fully local character companion could be made real, responsive, and usable on modest hardware.
+
+## Q&A
+
+**Does it look like Itachi?**  
+It is close enough for a free model. I would use a more accurate Itachi-style model if one existed and could be used cleanly.
+
+**Does it sound like Itachi?**  
+No. The current voice is a low-latency local compromise. I know it is not character-accurate, but it stays responsive on a GTX 1060.
+
+**What was the real goal?**  
+To bring a character to life locally on my own machine, without cloud dependency, and get the experience working smoothly enough to actually use.
+
+**Who built this?**  
+I did, with OpenAI Codex, while very much figuring it out as I went.
+
 ## Files required to run the app
 
 ### Core application
