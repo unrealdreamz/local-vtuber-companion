@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "NYRA_DATA_ROOT=%~dp0.runtime"
+set "NYRA_DATA_ROOT=%~dp0runtime"
 set "NYRA_VENV=%NYRA_DATA_ROOT%\\venv"
 set "PIP_CACHE_DIR=%NYRA_DATA_ROOT%\\pip-cache"
 set "HF_HOME=%NYRA_DATA_ROOT%\\hf"
@@ -30,5 +30,6 @@ if errorlevel 1 exit /b 1
 echo.
 echo Setup complete.
 echo Run launch_local_vtuber.bat to start the app.
+
 
 

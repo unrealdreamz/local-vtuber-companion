@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "NYRA_DATA_ROOT=%~dp0.runtime"
+set "NYRA_DATA_ROOT=%~dp0runtime"
 set "NYRA_VENV=%NYRA_DATA_ROOT%\\venv"
 set "HF_HOME=%NYRA_DATA_ROOT%\\hf"
 set "XDG_CACHE_HOME=%NYRA_DATA_ROOT%\\xdg-cache"
@@ -43,5 +43,6 @@ if not exist "%NYRA_VENV%\Scripts\python.exe" (
 if not exist "%NYRA_LOG_DIR%" mkdir "%NYRA_LOG_DIR%"
 echo [%date% %time%] Direct server launch >> "%NYRA_LAUNCH_LOG%"
 "%NYRA_VENV%\Scripts\python.exe" "%~dp0app.py" 1>>"%NYRA_LAUNCH_LOG%" 2>&1
+
 
 

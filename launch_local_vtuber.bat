@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-set "NYRA_DATA_ROOT=%~dp0.runtime"
+set "NYRA_DATA_ROOT=%~dp0runtime"
 set "NYRA_VENV=%NYRA_DATA_ROOT%\\venv"
 set "HF_HOME=%NYRA_DATA_ROOT%\\hf"
 set "XDG_CACHE_HOME=%NYRA_DATA_ROOT%\\xdg-cache"
@@ -51,5 +51,6 @@ if errorlevel 1 (
 )
 
 start "" "http://127.0.0.1:7878"
+
 
 

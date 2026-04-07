@@ -52,7 +52,7 @@ The app is optimized for smooth local conversation first. `qwen3:1.7b` is the de
 - screenshots and debug captures
 - Python bytecode
 
-All runtime state lives under `.runtime\` by default and is ignored by git.
+All runtime state lives under `runtime\` by default and is ignored by git.
 
 ## Setup
 
@@ -90,4 +90,5 @@ This public release is intentionally narrowed to the current 1060-tuned stack:
 - current VRoid sample rigs only
 
 For third-party licensing and model/source attributions, see `THIRD_PARTY_NOTICES.md`.
+
 

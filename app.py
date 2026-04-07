@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import io
 import json
@@ -23,7 +23,7 @@ from typing import Any, Literal
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
-DEFAULT_DATA_ROOT = BASE_DIR / ".runtime"
+DEFAULT_DATA_ROOT = BASE_DIR / "runtime"
 RUNTIME_DIR = Path(os.environ.get("NYRA_DATA_ROOT", str(DEFAULT_DATA_ROOT))).expanduser()
 MODELS_DIR = RUNTIME_DIR / "models"
 HF_HOME_DIR = RUNTIME_DIR / "hf"
@@ -343,7 +343,23 @@ def strip_reasoning(text: str) -> str:
             sentences.pop(0)
             continue
         break
-    return " ".join(sentence.strip() for sentence in sentences if sentence.strip()).strip()
+    cleaned_sentences = [sentence.strip() for sentence in sentences if sentence.strip()]
+    meta_sentence_markers = (
+        "the user",
+        "i need to",
+        "i should",
+        "i will",
+        "i'll",
+        "let's think",
+        "first principles:",
+        "important to avoid",
+        "i'm itachi",
+    )
+    if cleaned_sentences:
+        meta_flags = [any(marker in sentence.lower() for marker in meta_sentence_markers) for sentence in cleaned_sentences]
+        if sum(meta_flags) >= 2:
+            cleaned_sentences = [sentence for sentence, is_meta in zip(cleaned_sentences, meta_flags) if not is_meta]
+    return " ".join(cleaned_sentences).strip()
 
 
 def trim_reply_for_voice(text: str) -> str:
@@ -1762,3 +1778,4 @@ def speak(request: SpeakRequest) -> Response:
 
 if __name__ == "__main__":
     uvicorn.run("app:app", host=settings.host, port=settings.port, reload=False, access_log=False, log_config=None)
+
